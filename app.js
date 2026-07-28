@@ -1,44 +1,43 @@
 // Default sledované kryptoměny
 const DEFAULT_COINS = [
-    { symbol: "BTC", name: "Bitcoin", icon: "bitcoin" },
-    { symbol: "KAS", name: "Kaspa", icon: "gem" },
-    { symbol: "LTC", name: "Litecoin", icon: "coins" },
-    { symbol: "DOGE", name: "Dogecoin", icon: "coins" }
+    { symbol: "LIFE", name: "LifeInvader Chain", icon: "users" },
+    { symbol: "FLK", name: "Fleeca Token", icon: "landmark" },
+    { symbol: "MWX", name: "Merryweather Crypto", icon: "shield" },
+    { symbol: "PEG", name: "Pegassi Coin", icon: "car" }
 ];
 
 // Vzorová historická data pro okamžité zaplnění (aby dashboard vypadal skvěle)
 const SAMPLE_HISTORY = [
-    // KAS (Kaspa) - min: 0.12, max: 0.22, current: 0.14 (dip)
-    { crypto: "KAS", price: 0.18, timestamp: Date.now() - 3600000 * 8 },
-    { crypto: "KAS", price: 0.22, timestamp: Date.now() - 3600000 * 7 }, // max
-    { crypto: "KAS", price: 0.20, timestamp: Date.now() - 3600000 * 6 },
-    { crypto: "KAS", price: 0.16, timestamp: Date.now() - 3600000 * 5 },
-    { crypto: "KAS", price: 0.12, timestamp: Date.now() - 3600000 * 4 }, // min
-    { crypto: "KAS", price: 0.13, timestamp: Date.now() - 3600000 * 2 },
-    { crypto: "KAS", price: 0.14, timestamp: Date.now() }, // current (in dip)
+    // LIFE (LifeInvader) - min: 100, max: 150, current: 128.11
+    { crypto: "LIFE", price: 112.50, timestamp: Date.now() - 3600000 * 8 },
+    { crypto: "LIFE", price: 150.00, timestamp: Date.now() - 3600000 * 7 }, // max
+    { crypto: "LIFE", price: 135.00, timestamp: Date.now() - 3600000 * 6 },
+    { crypto: "LIFE", price: 120.00, timestamp: Date.now() - 3600000 * 5 },
+    { crypto: "LIFE", price: 100.00, timestamp: Date.now() - 3600000 * 4 }, // min
+    { crypto: "LIFE", price: 115.00, timestamp: Date.now() - 3600000 * 2 },
+    { crypto: "LIFE", price: 128.11, timestamp: Date.now() }, // current
 
-    // BTC (Bitcoin) - min: 58000, max: 68000, current: 67200 (high)
-    { crypto: "BTC", price: 62000, timestamp: Date.now() - 3600000 * 9 },
-    { crypto: "BTC", price: 58000, timestamp: Date.now() - 3600000 * 8 }, // min
-    { crypto: "BTC", price: 60500, timestamp: Date.now() - 3600000 * 6 },
-    { crypto: "BTC", price: 64000, timestamp: Date.now() - 3600000 * 4 },
-    { crypto: "BTC", price: 68000, timestamp: Date.now() - 3600000 * 2 }, // max
-    { crypto: "BTC", price: 67200, timestamp: Date.now() }, // current (near max)
+    // FLK (Fleeca Token) - min: 38, max: 55, current: 45.65
+    { crypto: "FLK", price: 42.00, timestamp: Date.now() - 3600000 * 9 },
+    { crypto: "FLK", price: 38.00, timestamp: Date.now() - 3600000 * 8 }, // min
+    { crypto: "FLK", price: 45.00, timestamp: Date.now() - 3600000 * 6 },
+    { crypto: "FLK", price: 55.00, timestamp: Date.now() - 3600000 * 4 }, // max
+    { crypto: "FLK", price: 48.00, timestamp: Date.now() - 3600000 * 2 },
+    { crypto: "FLK", price: 45.65, timestamp: Date.now() }, // current
 
-    // LTC (Litecoin) - min: 65, max: 88, current: 72 (normal)
-    { crypto: "LTC", price: 75, timestamp: Date.now() - 3600000 * 7 },
-    { crypto: "LTC", price: 65, timestamp: Date.now() - 3600000 * 5 }, // min
-    { crypto: "LTC", price: 88, timestamp: Date.now() - 3600000 * 3 }, // max
-    { crypto: "LTC", price: 80, timestamp: Date.now() - 3600000 * 2 },
-    { crypto: "LTC", price: 72, timestamp: Date.now() }, // current (middle)
+    // MWX (Merryweather) - min: 720, max: 920, current: 792.66
+    { crypto: "MWX", price: 850.00, timestamp: Date.now() - 3600000 * 7 },
+    { crypto: "MWX", price: 720.00, timestamp: Date.now() - 3600000 * 5 }, // min
+    { crypto: "MWX", price: 920.00, timestamp: Date.now() - 3600000 * 3 }, // max
+    { crypto: "MWX", price: 880.00, timestamp: Date.now() - 3600000 * 2 },
+    { crypto: "MWX", price: 792.66, timestamp: Date.now() }, // current
 
-    // DOGE (Dogecoin) - min: 0.08, max: 0.16, current: 0.085 (deep dip)
-    { crypto: "DOGE", price: 0.12, timestamp: Date.now() - 3600000 * 8 },
-    { crypto: "DOGE", price: 0.16, timestamp: Date.now() - 3600000 * 6 }, // max
-    { crypto: "DOGE", price: 0.14, timestamp: Date.now() - 3600000 * 4 },
-    { crypto: "DOGE", price: 0.10, timestamp: Date.now() - 3600000 * 2 },
-    { crypto: "DOGE", price: 0.08, timestamp: Date.now() - 3600000 * 1 }, // min
-    { crypto: "DOGE", price: 0.085, timestamp: Date.now() } // current
+    // PEG (Pegassi) - min: 11000, max: 15500, current: 13975
+    { crypto: "PEG", price: 12000.00, timestamp: Date.now() - 3600000 * 8 },
+    { crypto: "PEG", price: 15500.00, timestamp: Date.now() - 3600000 * 6 }, // max
+    { crypto: "PEG", price: 14500.00, timestamp: Date.now() - 3600000 * 4 },
+    { crypto: "PEG", price: 11000.00, timestamp: Date.now() - 3600000 * 2 }, // min
+    { crypto: "PEG", price: 13975.00, timestamp: Date.now() } // current
 ];
 
 // Globální stav aplikace
@@ -72,11 +71,12 @@ document.addEventListener("DOMContentLoaded", () => {
 function initApp() {
     // 1. Načtení sledovaných kryptoměn (z localStorage nebo výchozí)
     const storedCoins = localStorage.getItem("skylife_coins");
-    if (storedCoins) {
+    if (storedCoins && !storedCoins.includes("BTC")) {
         coins = JSON.parse(storedCoins);
     } else {
         coins = [...DEFAULT_COINS];
         localStorage.setItem("skylife_coins", JSON.stringify(coins));
+        localStorage.removeItem("skylife_history"); // vyčistit starou historii BTC/KAS
     }
 
     // 2. Kontrola Firebase konfigurace

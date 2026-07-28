@@ -94,10 +94,11 @@ if __name__ == "__main__":
     else:
         print("=== Skylife Crypto: Testovací zápis ===")
         print("Tento skript se spouští s parametry: python update_prices.py [SYMBOL] [CENA]")
-        print("Příklad: python update_prices.py KAS 0.142")
+        print("Příklad: python update_prices.py LIFE 128.11")
         print("\nSpouštím testovací zápis se vzorovými daty...")
         
         # Testovací zápis (pokud uživatel spustil skript dvojklikem bez parametrů)
-        send_price_to_firebase("KAS", 0.145)
+        send_price_to_firebase("LIFE", 128.11)
         time.sleep(1)
-        send_price_to_firebase("BTC", 67500.0)
+        send_price_to_firebase("FLK", 45.65)
+

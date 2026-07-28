@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skylife Crypto - Těžební & Obchodní Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Pozadí s efekty -->
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+        
+        <!-- Hlavička -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i data-lucide="cpu" class="animate-pulse-slow"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Skylife<span>Crypto</span></h1>
+                    <span class="sub-logo">Těžební asistent</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div id="db-status-badge" class="status-badge local-mode">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Lokální režim</span>
+                </div>
+                <button id="btn-admin" class="btn btn-outline">
+                    <i data-lucide="settings"></i>
+                    <span>Administrace</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hlavní grid -->
+        <main class="app-content">
+            
+            <!-- Sekce s doporučeními -->
+            <section class="recommendations-row">
+                <!-- Doporučení k těžbě -->
+                <div class="card card-recommendation mine-card" id="rec-mine-card">
+                    <div class="rec-icon">
+                        <i data-lucide="pickaxe"></i>
+                    </div>
+                    <div class="rec-info">
+                        <span class="rec-label">DOPORUČENO TĚŽIT</span>
+                        <h3 id="rec-mine-coin">Načítání...</h3>
+                        <p id="rec-mine-reason">Vyhodnocuji nejvýhodnější coin...</p>
+                    </div>
+                </div>
+
+                <!-- Doporučení k nákupu -->
+                <div class="card card-recommendation buy-card" id="rec-buy-card">
+                    <div class="rec-icon">
+                        <i data-lucide="trending-down"></i>
+                    </div>
+                    <div class="rec-info">
+                        <span class="rec-label">DOPORUČENO KOUPIT</span>
+                        <h3 id="rec-buy-coin">Načítání...</h3>
+                        <p id="rec-buy-reason">Vyhodnocuji propady trhu...</p>
+                    </div>
+                </div>
+
+                <!-- Doporučení k prodeji -->
+                <div class="card card-recommendation sell-card" id="rec-sell-card">
+                    <div class="rec-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="rec-info">
+                        <span class="rec-label">DOPORUČENO PRODAT</span>
+                        <h3 id="rec-sell-coin">Načítání...</h3>
+                        <p id="rec-sell-reason">Vyhodnocuji vrcholy trhu...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid kryptoměn -->
+            <section class="crypto-grid" id="crypto-cards-container">
+                <!-- Karty kryptoměn se vygenerují dynamicky přes JavaScript -->
+                <div class="loading-state">
+                    <i data-lucide="loader-2" class="animate-spin"></i>
+                    <p>Načítám data z databáze...</p>
+                </div>
+            </section>
+
+            <!-- Dolní část: Přidání ceny a Historie -->
+            <div class="bottom-section">
+                <!-- Formulář pro přidání ceny -->
+                <section class="card add-price-card">
+                    <div class="card-header-icon">
+                        <i data-lucide="plus-circle"></i>
+                        <h2>Vložit novou cenu</h2>
+                    </div>
+                    <form id="form-add-price" class="price-form">
+                        <div class="form-group">
+                            <label for="select-crypto">Kryptoměna</label>
+                            <select id="select-crypto" required>
+                                <option value="" disabled selected>Vyberte kryptoměnu</option>
+                                <!-- Možnosti se načtou dynamicky -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-price">Aktuální cena (USD)</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="input-price" step="any" placeholder="Zadejte hodnotu" required min="0.00000001">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i data-lucide="save"></i>
+                            <span>Uložit cenu</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Historie záznamů -->
+                <section class="card history-card">
+                    <div class="card-header-icon">
+                        <i data-lucide="history"></i>
+                        <h2>Historie záznamů</h2>
+                    </div>
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Kryptoměna</th>
+                                    <th>Cena (USD)</th>
+                                    <th>Datum a čas</th>
+                                    <th style="width: 50px;">Akce</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Žádné záznamy nebyly nalezeny.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <!-- Admin / Settings Modal -->
+        <div id="admin-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Nastavení & Administrace</h2>
+                    <button id="btn-close-modal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Nastavení Firebase -->
+                    <div class="settings-section">
+                        <h3><i data-lucide="database"></i> Připojení k Firebase</h3>
+                        <p class="section-desc">Zde můžete nastavit připojení k vlastní databázi. Data se pak budou ukládat v reálném čase.</p>
+                        <form id="form-firebase-config">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="fb-apiKey">API Key</label>
+                                    <input type="text" id="fb-apiKey" placeholder="AIzaSy...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fb-projectId">Project ID</label>
+                                    <input type="text" id="fb-projectId" placeholder="skylife-crypto-123">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Uložit nastavení Firebase</button>
+                            <button type="button" id="btn-clear-fb" class="btn btn-outline text-danger">Resetovat na výchozí</button>
+                        </form>
+                    </div>
+
+                    <hr class="modal-divider">
+
+                    <!-- Správa kryptoměn -->
+                    <div class="settings-section">
+                        <h3><i data-lucide="coins"></i> Správa sledovaných kryptoměn</h3>
+                        <p class="section-desc">Můžete přidat další kryptoměny ke sledování.</p>
+                        <form id="form-add-coin" class="coin-form">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="coin-symbol">Symbol (např. KAS)</label>
+                                    <input type="text" id="coin-symbol" placeholder="KAS" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coin-name">Název (např. Kaspa)</label>
+                                    <input type="text" id="coin-name" placeholder="Kaspa" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="coin-icon">Ikona (Lucide název, např. gem, bitcoin, coins)</label>
+                                <input type="text" id="coin-icon" placeholder="gem" value="gem">
+                            </div>
+                            <button type="submit" class="btn btn-outline">Přidat kryptoměnu</button>
+                        </form>
+                        
+                        <div class="coin-list" id="settings-coin-list">
+                            <!-- Seznam kryptoměn s možností smazání -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Skylife Crypto. Běží bezpečně na GitHub Pages & Firebase.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

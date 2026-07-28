@@ -23,7 +23,7 @@ import requests
 # ==============================================================================
 # NASTAVENÍ (Zde vyplňte ID svého projektu ve Firebase)
 # ==============================================================================
-FIREBASE_PROJECT_ID = "VAS_PROJECT_ID"  # Stejné Project ID jako v config.js
+FIREBASE_PROJECT_ID = "skylife-crypto"  # Stejné Project ID jako v config.js
 # ==============================================================================
 
 

@@ -3,13 +3,12 @@
 // Vytvořte si projekt, zapněte Firestore Database (nebo Realtime Database) a zkopírujte konfiguraci sem.
 
 const firebaseConfig = {
-    apiKey: "VASE_API_KEY",
-    authDomain: "VAS_PROJECT_ID.firebaseapp.com",
-    databaseURL: "https://VAS_PROJECT_ID-default-rtdb.firebaseio.com", // pokud používáte Realtime Database
-    projectId: "VAS_PROJECT_ID",
-    storageBucket: "VAS_PROJECT_ID.appspot.com",
-    messagingSenderId: "VAS_MESSAGING_SENDER_ID",
-    appId: "VAS_APP_ID"
+  apiKey: "AIzaSyAhWkxKL_a6h6hBeGEOpp58iECeTbEex5E",
+  authDomain: "skylife-crypto.firebaseapp.com",
+  projectId: "skylife-crypto",
+  storageBucket: "skylife-crypto.firebasestorage.app",
+  messagingSenderId: "996543103093",
+  appId: "1:996543103093:web:f8f6abed6a33dffc9eb83c"
 };
 
 // Pokud ponecháte hodnoty výchozí (obsahující "VASE_" nebo "VAS_"), 
